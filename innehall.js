@@ -32,6 +32,8 @@ const INNEHALL = {
   verk: [
     { film: "xboard-qs-breakdown.mp4", omslag: 26, titel: "XBOARD QS Mechanical Keyboard",
       info: "3D-modell av Pulsars mekaniska tangentbord. Breakdown med referenser, turntable, wireframe, material, dekaler, tiling-texturer, skrivanimation och UV." },
+    { film: "termosflaska-turntable.mp4", omslag: 9.6, titel: "Termosflaska – turntable",
+      info: "Turntable av en termosflaska i borstat stål med blankt lock, gummiring och flätad rem. Renderad i Blender med Eevee, med ray tracing, mjukt studioljus och mörk bakgrund." },
     { bild: "platshallare-1.jpg",    titel: "[Platshållare: bild 1]", info: "[År, kurs, program]" },
     { film: "platshallare-film.mp4", titel: "[Platshållare: film]",   info: "[År, kurs, program]" },
     { bild: "platshallare-2.jpg",    titel: "[Platshållare: bild 2]", info: "[År, kurs, program]" },
