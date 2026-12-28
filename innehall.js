@@ -25,8 +25,10 @@ const INNEHALL = {
   /* ---------- PORTFOLIO ----------
      Bild:  lägg filen i mappen "bilder" och skriv   bild: "filnamn.jpg"
      Film:  lägg filen i mappen "filmer" och skriv   film: "filnamn.mp4"
+     3D:    lägg filen i mappen "modeller" och skriv modell: "filnamn.glb"
      YouTube: skriv                                  youtube: "https://youtu.be/..."
      omslag är valfritt för film: vilken sekund som visas i galleriet.
+     För 3D är omslag en bild i mappen "bilder".
      loopa: true gör att filmen spelas om och om igen direkt i galleriet, utan ljud.
      info är valfritt (till exempel år, kurs eller program).
      Verken visas i samma ordning som här.                          */
@@ -35,6 +37,8 @@ const INNEHALL = {
       info: "3D-modell av Pulsars mekaniska tangentbord. Breakdown med referenser, turntable, wireframe, material, dekaler, tiling-texturer, skrivanimation och UV." },
     { film: "termosflaska-turntable.mp4", omslag: 9.6, loopa: true, titel: "Termosflaska – turntable",
       info: "Turntable av en termosflaska i borstat stål med blankt lock, gummiring och flätad rem. Renderad i Blender med Eevee, med ray tracing, mjukt studioljus och mörk bakgrund." },
+    { modell: "borrmaskin.glb", omslag: "borrmaskin.jpg", vinkel: "-40deg 72deg auto", titel: "Borrmaskin – interaktiv 3D-modell",
+      info: "CAD-modell av en borrmaskin. Dra för att rotera, scrolla eller nyp för att zooma." },
     { bild: "platshallare-1.jpg",    titel: "[Platshållare: bild 1]", info: "[År, kurs, program]" },
     { film: "platshallare-film.mp4", titel: "[Platshållare: film]",   info: "[År, kurs, program]" },
     { bild: "platshallare-2.jpg",    titel: "[Platshållare: bild 2]", info: "[År, kurs, program]" },

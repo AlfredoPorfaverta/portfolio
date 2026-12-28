@@ -15,7 +15,7 @@
 
   /* ---------- Portfolio ---------- */
   const youtubeId = s => (String(s).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || String(s).match(/^([\w-]{11})$/) || [])[1];
-  const kalla = v => v.film ? 'filmer/' + v.film : 'bilder/' + v.bild;
+  const kalla = v => v.modell ? 'modeller/' + v.modell : v.film ? 'filmer/' + v.film : 'bilder/' + v.bild;
 
   // Filmer med loopa: true spelas i galleriet, men bara när de syns på skärmen.
   const lugnt = matchMedia('(prefers-reduced-motion: reduce)');
@@ -30,6 +30,34 @@
     if (document.hidden) return;
     for (const f of main.querySelectorAll('video')) if (f.loop) { synliga.unobserve(f); synliga.observe(f); }
   });
+
+  // 3D-visaren (model-viewer, Apache 2.0) hämtas först när någon öppnar en modell.
+  let visarkod;
+  const hamtaVisare = () => visarkod ??= new Promise((klar, fel) => {
+    document.head.append(el('script', {
+      type: 'module', crossOrigin: 'anonymous', onload: klar,
+      onerror: () => { visarkod = null; fel(); },
+      integrity: 'sha384-T4vc5AP9W2o3EVVQC6Is5mbKqFE2eysxg1XHwaZLquK0SjtY+4cLHoN3j1mK/MmB',
+      src: 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js',
+    }));
+  });
+  function modellvy(v, titel) {
+    const plats = el('div', { className: 'scen' }, el('p', { textContent: 'Laddar 3D-modellen …' }));
+    const fel = () => plats.replaceChildren(el('p', { textContent: location.protocol === 'file:'
+      ? '3D-modeller kan bara visas på den publicerade sidan, inte när index.html öppnas direkt från datorn.'
+      : `3D-modellen kunde inte visas. Kontrollera internetanslutningen och att filen ${kalla(v)} finns.` }));
+    hamtaVisare().then(() => {
+      const vy = document.createElement('model-viewer');
+      const val = { src: kalla(v), alt: titel, 'camera-controls': '', 'touch-action': 'none', 'shadow-intensity': '1',
+        'camera-orbit': v.vinkel || '35deg 70deg auto', exposure: v.ljus ?? 1, 'interaction-prompt': 'none' };
+      if (!lugnt.matches) val['auto-rotate'] = '';
+      for (const [namn, varde] of Object.entries(val)) vy.setAttribute(namn, varde);
+      vy.addEventListener('load', () => plats.querySelector('p')?.remove());
+      vy.addEventListener('error', fel);
+      plats.append(vy);
+    }).catch(fel);
+    return plats;
+  }
 
   function ruta(v, i) {
     const box = el('span', { className: 'ruta' });
@@ -49,14 +77,18 @@
       film.src = kalla(v) + '#t=' + (v.omslag ?? 0.1);   // visar en ruta ur filmen som omslag
       if (v.loopa) { film.loop = true; synliga.observe(film); }
       box.append(film);
+    } else if (v.modell && !v.omslag) {
+      box.append(el('span', { className: 'saknas', textContent: 'Öppna för att se modellen i 3D' }));
     } else {
       const bild = el('img', { alt: '' });
       bild.onload = () => form(bild.naturalWidth, bild.naturalHeight);
-      bild.onerror = saknas(kalla(v));
-      bild.src = kalla(v);
+      const fil = v.modell ? 'bilder/' + v.omslag : kalla(v);
+      bild.onerror = saknas(fil);
+      bild.src = fil;
       box.append(bild);
     }
     if ((v.film || v.youtube) && !box.querySelector('.saknas')) box.append(el('span', { className: 'spela', textContent: 'Film' }));
+    if (v.modell) box.append(el('span', { className: 'spela', textContent: '3D' }));
     li.append(el('button', { type: 'button', onclick: () => visa(i) }, box,
       el('strong', { textContent: v.titel || 'Utan titel' }), v.info ? el('small', { textContent: v.info }) : ''));
     return li;
@@ -68,6 +100,7 @@
     const v = verk[nu], titel = v.titel || 'Utan titel';
     media.replaceChildren(
       v.youtube ? el('iframe', { src: `https://www.youtube-nocookie.com/embed/${youtubeId(v.youtube)}`, title: titel, allow: 'fullscreen; encrypted-media; picture-in-picture', referrerPolicy: 'strict-origin-when-cross-origin' })
+      : v.modell ? modellvy(v, titel)
       : v.film ? el('video', { src: kalla(v), controls: true, autoplay: true, loop: !!v.loopa, playsInline: true })
       : el('img', { src: kalla(v), alt: titel }));
     $('visare-titel').textContent = titel;
@@ -78,9 +111,9 @@
   $('forra').onclick = () => visa(nu - 1);
   $('nasta').onclick = () => visa(nu + 1);
   $('stang').onclick = () => visare.close();
-  visare.onclose = () => media.replaceChildren();      // stoppar filmen
+  visare.onclose = () => { if (!visare.open) media.replaceChildren(); };   // stoppar filmen
   visare.onkeydown = e => {
-    if (e.target.tagName === 'VIDEO') return;          // pilarna spolar i filmen
+    if (e.target.closest('video, model-viewer')) return;   // pilarna spolar i filmen eller vrider modellen
     if (e.key === 'ArrowLeft') visa(nu - 1);
     if (e.key === 'ArrowRight') visa(nu + 1);
   };

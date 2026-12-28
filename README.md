@@ -9,6 +9,7 @@ Du ändrar innehållet i **en enda fil: `innehall.js`**. Allt inom `[hakparentes
 | `innehall.js` | Namn, texter, verk, tester, skills och egna sidor |
 | `bilder/` | Dina bilder |
 | `filmer/` | Dina filmer |
+| `modeller/` | Dina 3D-modeller (glb) |
 | `tester/` | En mapp per testprogram |
 
 `index.html`, `sida.js` och `stil.css` är själva sidan. Dem behöver du normalt inte röra. Färgerna står högst upp i `stil.css`.
@@ -40,6 +41,18 @@ GitHub tar inte emot filer över 100 MB, eller 25 MB om du laddar upp via webbl�
 ```js
 { youtube: "https://youtu.be/ABCDEFGHIJK", titel: "Titel", info: "2026" },
 ```
+
+## Lägga till en 3D-modell
+
+1. Exportera modellen som glb och lägg den i `modeller/`, gärna under 10 MB.
+2. Lägg en omslagsbild i `bilder/`.
+3. Lägg till en rad i listan `verk`:
+
+```js
+{ modell: "min-modell.glb", omslag: "min-modell.jpg", titel: "Titel", info: "Dra för att rotera." },
+```
+
+Besökaren öppnar modellen genom att klicka på omslaget. Valfritt: `vinkel: "35deg 70deg auto"` är startvinkeln (runt om, uppifrån, avstånd) och `ljus: 1.5` gör modellen ljusare. 3D-modeller visas bara på den publicerade sidan, inte om du dubbelklickar på `index.html`.
 
 ## Lägga till ett test
 

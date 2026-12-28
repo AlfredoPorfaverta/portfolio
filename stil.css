@@ -44,6 +44,10 @@ dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;mar
 dialog[open]{display:flex;flex-direction:column}
 .media{flex:1;min-height:0;display:grid;place-items:center;position:relative}
 .media img,.media video,.media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0}
+/* Ljusare grått bakom 3D-modeller, så att även mörka modeller syns */
+.scen{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;background:radial-gradient(circle at 50% 45%,#a2a2a2,#5c5c5c)}
+.scen p{color:#111}
+.scen model-viewer{position:absolute;inset:0;width:100%;height:100%;--progress-bar-color:var(--vald)}
 .rad{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;padding:14px var(--kant);background:var(--bg)}
 .rad h2{font-size:18px}.rad p{font-size:14px;color:var(--dov)}
 .knappar{display:flex;flex-wrap:wrap;gap:8px}
