@@ -138,7 +138,8 @@
         el('button', { type: 'button', textContent: 'Starta om', onclick: () => { ram.src = adress; } }),
         helskarm, el('a', { href: adress, target: '_blank', rel: 'noopener', textContent: 'Öppna i ny flik' })));
       plats.hidden = false; knapp.textContent = 'Stoppa'; knapp.setAttribute('aria-expanded', 'true');
-      ram.focus();
+      ram.focus({ preventScroll: true });
+      plats.scrollIntoView({ block: 'nearest' });      // så att hela testet syns
     };
     return el('li', {}, el('div', { className: 'testrad' },
       el('div', {}, el('h2', { textContent: t.titel || t.mapp }), t.info ? el('p', { textContent: t.info }) : ''), knapp), plats);

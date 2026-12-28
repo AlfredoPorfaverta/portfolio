@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stapla</title>
+<style>
+  html,body{height:100%}
+  body{margin:0;overflow:hidden;background:#303030;color:#f1f1f1;font:16px/1.4 system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+  canvas{position:absolute;inset:0;width:100%;height:100%}
+  #poang{position:absolute;top:14px;left:0;right:0;text-align:center;font:600 56px/1 "Bahnschrift","DIN Alternate",system-ui,sans-serif}
+  #rekord{position:absolute;top:16px;right:18px;color:#c4c4c4}
+  #ruta{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 22px;text-align:center;background:#1c1c1ce6}
+  #ruta[hidden]{display:none}
+  #ruta b{display:block;font:600 26px/1.2 "Bahnschrift","DIN Alternate",system-ui,sans-serif;margin-bottom:4px}
+</style>
+</head>
+<body>
+<canvas id="vy" aria-label="Staplingsspel"></canvas>
+<div id="poang">0</div>
+<div id="rekord"></div>
+<div id="ruta" aria-live="polite"><b id="rubrik">Stapla</b><span id="text">Släpp blocket när det är mitt över tornet. Klicka, tryck på skärmen eller använd mellanslag för att börja.</span></div>
+<script>
+/* Ändra gärna de här värdena för att göra spelet lättare eller svårare. */
+const STORLEK = 100;       // första blockets bredd
+const HOJD = 22;           // blockens höjd
+const STARTFART = 130;     // hur fort första blocket rör sig
+const FARTOKNING = 5;      // extra fart per våning
+const MAXFART = 340;
+const PERFEKT = 4;         // så nära måste man vara för en perfekt träff
+
+const $ = id => document.getElementById(id);
+const vy = $('vy'), c = vy.getContext('2d');
+let torn, block, bitar, lage = 'start', kamera = 0, rad = 0, blink = 0, slutTid = 0, forra = 0;
+
+// Rekordet sparas i webbläsaren. Vissa webbläsare blockerar det, då hoppar vi över det.
+let rekord = 0;
+try { rekord = Number(localStorage.getItem('stapla-rekord')) || 0; } catch {}
+const visaRekord = () => $('rekord').textContent = rekord ? 'Rekord ' + rekord : '';
+
+const poang = () => torn.length - 1;
+const farg = n => (28 + n * 7) % 360;
+
+function nyttBlock() {
+  const topp = torn.at(-1), n = torn.length;
+  block = { x: topp.x, z: topp.z, b: topp.b, d: topp.d, axel: n % 2 ? 'x' : 'z', tid: 0, n };
+  flytta(0);
+}
+function flytta(dt) {
+  const topp = torn.at(-1), utslag = 145, fart = Math.min(MAXFART, STARTFART + block.n * FARTOKNING);
+  block.tid += dt * fart;
+  const v = block.tid % (utslag * 4);
+  block[block.axel] = topp[block.axel] + (v < utslag * 2 ? v - utslag : utslag * 3 - v);
+}
+function borja() {
+  torn = [{ x: 0, z: 0, b: STORLEK, d: STORLEK, n: 0 }];
+  bitar = []; rad = 0; blink = 0; lage = 'spel';
+  $('poang').textContent = 0; $('ruta').hidden = true;
+  nyttBlock();
+}
+function slapp() {
+  const topp = torn.at(-1), a = block.axel, s = a === 'x' ? 'b' : 'd';
+  const fel = block[a] - topp[a], kvar = block[s] - Math.abs(fel);
+  if (kvar <= 0) {                                  // helt bredvid: spelet är slut
+    bitar.push({ ...block, y: block.n * HOJD, vy: 0, bakom: fel < 0 });
+    return slut();
+  }
+  if (Math.abs(fel) <= PERFEKT) {
+    block[a] = topp[a]; blink = 1;
+    if (++rad >= 3) block[s] = Math.min(STORLEK, block[s] + 8);   // tre perfekta i rad: blocket växer
+  } else {
+    rad = 0;
+    const bit = { ...block, y: block.n * HOJD, vy: 0, bakom: fel < 0 };
+    bit[s] = Math.abs(fel);
+    bit[a] = topp[a] + Math.sign(fel) * (topp[s] + Math.abs(fel)) / 2;
+    bitar.push(bit);
+    block[a] = topp[a] + fel / 2; block[s] = kvar;
+  }
+  torn.push({ x: block.x, z: block.z, b: block.b, d: block.d, n: block.n });
+  $('poang').textContent = poang();
+  nyttBlock();
+}
+function slut() {
+  lage = 'slut'; block = null; slutTid = performance.now();
+  const p = poang(), nytt = p > rekord;
+  if (nytt) { rekord = p; try { localStorage.setItem('stapla-rekord', p); } catch {} }
+  visaRekord();
+  $('rubrik').textContent = nytt ? `Nytt rekord: ${p}` : `Du staplade ${p} block`;
+  $('text').textContent = 'Klicka, tryck på skärmen eller använd mellanslag för att spela igen.';
+  $('ruta').hidden = false;
+}
+function tryck() {
+  if (lage === 'spel') slapp();
+  else if (lage === 'start' || performance.now() - slutTid > 500) borja();   // paus så att man inte råkar starta om
+}
+addEventListener('pointerdown', e => { if (e.isPrimary && e.button === 0) tryck(); });
+addEventListener('keydown', e => {
+  if (e.code !== 'Space' && e.code !== 'Enter') return;
+  e.preventDefault();
+  if (!e.repeat) tryck();
+});
+
+/* ---------- Ritning: lådor sedda snett uppifrån ---------- */
+let skala = 1, mx = 0, my = 0;
+const punkt = (x, y, z) => [mx + (x - z) * .866 * skala, my + ((x + z) * .5 - y) * skala];
+function yta(f, ...p) { c.fillStyle = f; c.beginPath(); p.forEach(q => c.lineTo(...q)); c.closePath(); c.fill(); }
+function lada(l, y, h, ljus = 0) {
+  const x0 = l.x - l.b/2, x1 = l.x + l.b/2, z0 = l.z - l.d/2, z1 = l.z + l.d/2, t = y + h, f = farg(l.n);
+  yta(`hsl(${f} 62% ${38 + ljus}%)`, punkt(x0,t,z1), punkt(x1,t,z1), punkt(x1,y,z1), punkt(x0,y,z1));
+  yta(`hsl(${f} 62% ${26 + ljus}%)`, punkt(x1,t,z1), punkt(x1,t,z0), punkt(x1,y,z0), punkt(x1,y,z1));
+  yta(`hsl(${f} 78% ${60 + ljus}%)`, punkt(x0,t,z0), punkt(x1,t,z0), punkt(x1,t,z1), punkt(x0,t,z1));
+}
+function rita(tid) {
+  const dt = Math.min(.05, (tid - forra) / 1000); forra = tid;
+  const d = devicePixelRatio, w = vy.clientWidth, h = vy.clientHeight;
+  if (vy.width !== Math.round(w*d) || vy.height !== Math.round(h*d)) { vy.width = Math.round(w*d); vy.height = Math.round(h*d); }
+  c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
+
+  if (lage === 'spel') flytta(dt);
+  kamera += (torn.length * HOJD - kamera) * Math.min(1, dt * 6);
+  blink = Math.max(0, blink - dt * 3);
+  for (const b of bitar) { b.vy += 900 * dt; b.y -= b.vy * dt; }
+  bitar = bitar.filter(b => b.y > kamera - 900);
+
+  skala = Math.min(w / 360, h / 430); mx = w / 2; my = h * .5 + kamera * skala;
+  for (const b of bitar) if (b.bakom) lada(b, b.y, HOJD);
+  for (const l of torn) {
+    if (l.n && l.n * HOJD < kamera - 520) continue;          // utanför bild
+    if (l.n) lada(l, l.n * HOJD, HOJD, l === torn.at(-1) ? blink * 25 : 0);
+    else lada(l, -400, 400 + HOJD);                          // sockeln
+  }
+  for (const b of bitar) if (!b.bakom) lada(b, b.y, HOJD);
+  if (block) lada(block, block.n * HOJD, HOJD);
+  requestAnimationFrame(rita);
+}
+torn = [{ x: 0, z: 0, b: STORLEK, d: STORLEK, n: 0 }]; bitar = [];
+visaRekord();
+requestAnimationFrame(rita);
+</script>
+</body>
+</html>

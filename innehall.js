@@ -50,6 +50,7 @@ const INNEHALL = {
      Varje test är en egen mapp i "tester" med en index.html i.
      mapp: "exempel-kub" betyder filen tester/exempel-kub/index.html */
   tester: [
+    { mapp: "stapla", titel: "Stapla", info: "Ett litet spel: släpp blocken rakt över varandra och bygg så högt du kan. Klicka, tryck på skärmen eller använd mellanslag." },
     { mapp: "exempel-kub", titel: "Exempeltest: roterande kub", info: "Dra i kuben eller använd reglagen. Byt ut mot ditt eget test." },
   ],
 
