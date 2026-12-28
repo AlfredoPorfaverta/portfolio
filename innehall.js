@@ -1,0 +1,72 @@
+/* ================================================================
+   HÄR ÄNDRAR DU INNEHÅLLET PÅ SIDAN
+   Allt inom [hakparenteser] är platshållare som du ska byta ut.
+
+   Tänk på:
+   - Text ska stå inom "citattecken".
+   - Varje { ... } i en lista ska följas av ett kommatecken.
+   - Filnamn måste stämma exakt, även stora och små bokstäver.
+     Undvik mellanslag och å, ä, ö i filnamn.
+   ================================================================ */
+
+const INNEHALL = {
+
+  namn: "[Ditt namn]",
+  presentation: "3D-grafiker. [Skriv en eller två meningar om dig och vad du gör.]",
+
+  // Visas längst ner på alla sidor. Exempel på adress:
+  // "mailto:namn@exempel.se" eller "https://www.artstation.com/dittnamn"
+  // Lämna adress tom ("") så visas texten utan länk.
+  kontakt: [
+    { text: "[Din kontaktlänk]", adress: "" },
+  ],
+
+
+  /* ---------- PORTFOLIO ----------
+     Bild:  lägg filen i mappen "bilder" och skriv   bild: "filnamn.jpg"
+     Film:  lägg filen i mappen "filmer" och skriv   film: "filnamn.mp4"
+     YouTube: skriv                                  youtube: "https://youtu.be/..."
+     info är valfritt (till exempel år, kurs eller program).
+     Verken visas i samma ordning som här.                          */
+  verk: [
+    { bild: "platshallare-1.jpg",    titel: "[Platshållare: bild 1]", info: "[År, kurs, program]" },
+    { film: "platshallare-film.mp4", titel: "[Platshållare: film]",   info: "[År, kurs, program]" },
+    { bild: "platshallare-2.jpg",    titel: "[Platshållare: bild 2]", info: "[År, kurs, program]" },
+    { bild: "platshallare-3.jpg",    titel: "[Platshållare: bild 3]", info: "[År, kurs, program]" },
+  ],
+
+
+  /* ---------- TESTER ----------
+     Varje test är en egen mapp i "tester" med en index.html i.
+     mapp: "exempel-kub" betyder filen tester/exempel-kub/index.html */
+  tester: [
+    { mapp: "exempel-kub", titel: "Exempeltest: roterande kub", info: "Dra i kuben eller använd reglagen. Byt ut mot ditt eget test." },
+  ],
+
+
+  /* ---------- SKILLS ---------- */
+  skills: [
+    { grupp: "[Program]",         lista: ["[Program 1]", "[Program 2]", "[Program 3]"] },
+    { grupp: "[Arbetsområden]",   lista: ["[Färdighet 1]", "[Färdighet 2]", "[Färdighet 3]"] },
+    { grupp: "[Övrigt]",          lista: ["[Färdighet 4]", "[Färdighet 5]"] },
+  ],
+
+
+  /* ---------- EGNA SIDOR ----------
+     Varje sida här får automatiskt en egen länk i menyn.
+     Ta bort // i början av raderna nedan för att prova exemplet.
+     id:   bara små bokstäver a-z, siffror och bindestreck.
+     html: vanlig HTML mellan två `bakåtstreck`.                    */
+  sidor: [
+    // {
+    //   id: "om-mig",
+    //   meny: "Om mig",
+    //   html: `
+    //     <h1>Om mig</h1>
+    //     <p>Skriv din text här.</p>
+    //     <img src="bilder/platshallare-1.jpg" alt="Beskriv bilden">
+    //   `,
+    // },
+  ],
+
+};
