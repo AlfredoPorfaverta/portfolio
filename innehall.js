@@ -11,7 +11,7 @@
 
 const INNEHALL = {
 
-  namn: "[Ditt namn]",
+  namn: "Alfons Alström",
   presentation: "3D-grafiker. [Skriv en eller två meningar om dig och vad du gör.]",
 
   // Visas längst ner på alla sidor. Exempel på adress:
