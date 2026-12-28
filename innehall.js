@@ -12,7 +12,14 @@
 const INNEHALL = {
 
   namn: "Alfons Alström",
-  presentation: "3D-grafiker. [Skriv en eller två meningar om dig och vad du gör.]",
+  roll: "3D Game Artist",
+  presentation: "[Skriv en eller två meningar om dig och vad du gör.]",
+
+  /* Den stora bilden högst upp på startsidan. Två bilder av samma modell från exakt
+     samma vinkel, i mappen "bilder". Besökaren drar i reglaget för att jämföra dem.
+     modell är valfritt: knappen öppnar den modellen från listan verk i 3D.
+     Vill du inte ha någon toppbild, ta bort hela raden.                            */
+  toppbild: { material: "topp-material.jpg", wireframe: "topp-wireframe.jpg", modell: "borrmaskin.glb" },
 
   // Visas längst ner på alla sidor. Exempel på adress:
   // "mailto:namn@exempel.se" eller "https://www.artstation.com/dittnamn"

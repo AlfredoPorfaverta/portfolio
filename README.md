@@ -6,13 +6,17 @@ Du ändrar innehållet i **en enda fil: `innehall.js`**. Allt inom `[hakparentes
 
 | Mapp eller fil | Innehåll |
 |---|---|
-| `innehall.js` | Namn, texter, verk, tester, skills och egna sidor |
+| `innehall.js` | Namn, texter, toppbild, verk, tester, skills och egna sidor |
 | `bilder/` | Dina bilder |
 | `filmer/` | Dina filmer |
 | `modeller/` | Dina 3D-modeller (glb) |
 | `tester/` | En mapp per testprogram |
 
 `index.html`, `sida.js` och `stil.css` är själva sidan. Dem behöver du normalt inte röra. Färgerna står högst upp i `stil.css`.
+
+## Byta toppbilden
+
+Toppbilden är två bilder av samma modell från exakt samma vinkel, en med material och en som wireframe. Rendera dem i samma storlek (gärna 2200 × 1000 pixlar, med modellen till höger och mörk bakgrund `#17181a`), lägg dem i `bilder/` och ändra filnamnen i raden `toppbild` i `innehall.js`.
 
 ## Lägga till en bild
 

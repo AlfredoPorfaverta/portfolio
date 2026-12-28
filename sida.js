@@ -118,8 +118,29 @@
     if (e.key === 'ArrowRight') visa(nu + 1);
   };
 
+  function topp() {
+    const t = data.toppbild, text = [
+      el('h1', { textContent: data.namn || 'Portfolio' }),
+      data.roll ? el('p', { className: 'roll', textContent: data.roll }) : '',
+      data.presentation ? el('p', { textContent: data.presentation }) : ''];
+    if (!t?.material || !t?.wireframe) return el('div', { className: 'intro' }, ...text);
+    const nr = t.modell ? verk.findIndex(v => v.modell === t.modell) : -1;
+    const reglage = el('input', { type: 'range', min: 0, max: 100, step: 'any' });
+    reglage.setAttribute('aria-label', 'Jämför wireframe och färdigt material');
+    const ram = el('section', { className: 'topp' },
+      el('img', { src: 'bilder/' + t.material, alt: 'Modellen med färdigt material' }),
+      el('img', { src: 'bilder/' + t.wireframe, alt: 'Samma modell som wireframe', className: 'wire' }),
+      reglage,
+      el('div', { className: 'linje' }, el('span', { textContent: 'Wireframe' }), el('span', { textContent: 'Material' })),
+      el('div', { className: 'topptext' }, ...text,
+        nr >= 0 ? el('button', { type: 'button', className: 'kor', textContent: 'Öppna modellen i 3D', onclick: () => visa(nr) }) : ''));
+    requestAnimationFrame(() => { reglage.value = getComputedStyle(ram).getPropertyValue('--v') * 100; });
+    reglage.oninput = () => { ram.style.animation = 'none'; ram.style.setProperty('--v', reglage.value / 100); };
+    return ram;
+  }
+
   const portfolio = () => [
-    el('div', { className: 'intro' }, el('h1', { textContent: data.namn || 'Portfolio' }), el('p', { textContent: data.presentation || '' })),
+    topp(), el('h2', { className: 'sektion', textContent: 'Verk' }),
     verk.length ? el('ul', { className: 'galleri' }, ...verk.map(ruta)) : el('p', { textContent: 'Här kommer bilder och filmer.' })];
 
   /* ---------- Tester ---------- */
