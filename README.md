@@ -33,6 +33,8 @@ Du ändrar innehållet i **en enda fil: `innehall.js`**. Allt inom `[hakparentes
 
 Vill du välja vilken bild ur filmen som syns i galleriet, lägg till till exempel `omslag: 12` (sekunder in i filmen).
 
+Lägg till `loopa: true` om filmen ska spelas om och om igen direkt i galleriet, utan ljud. Det passar korta filmer som turntables. Besökare som har stängt av animationer på sin enhet ser en stillbild.
+
 GitHub tar inte emot filer över 100 MB, eller 25 MB om du laddar upp via webbläsaren. Lägg större filmer på YouTube och skriv så här i stället:
 
 ```js

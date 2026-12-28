@@ -17,6 +17,20 @@
   const youtubeId = s => (String(s).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || String(s).match(/^([\w-]{11})$/) || [])[1];
   const kalla = v => v.film ? 'filmer/' + v.film : 'bilder/' + v.bild;
 
+  // Filmer med loopa: true spelas i galleriet, men bara när de syns på skärmen.
+  const lugnt = matchMedia('(prefers-reduced-motion: reduce)');
+  const synliga = new IntersectionObserver(lista => {
+    for (const { target, isIntersecting } of lista) {
+      if (isIntersecting && !lugnt.matches) target.play().catch(() => {});
+      else target.pause();
+    }
+  }, { threshold: 0.25 });
+  // Webbläsaren kan pausa filmen när fliken är dold. Starta den igen när sidan syns.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    for (const f of main.querySelectorAll('video')) if (f.loop) { synliga.unobserve(f); synliga.observe(f); }
+  });
+
   function ruta(v, i) {
     const box = el('span', { className: 'ruta' });
     const li = el('li');
@@ -33,6 +47,7 @@
       film.onloadedmetadata = () => form(film.videoWidth, film.videoHeight);
       film.onerror = saknas(kalla(v));
       film.src = kalla(v) + '#t=' + (v.omslag ?? 0.1);   // visar en ruta ur filmen som omslag
+      if (v.loopa) { film.loop = true; synliga.observe(film); }
       box.append(film);
     } else {
       const bild = el('img', { alt: '' });
@@ -53,7 +68,7 @@
     const v = verk[nu], titel = v.titel || 'Utan titel';
     media.replaceChildren(
       v.youtube ? el('iframe', { src: `https://www.youtube-nocookie.com/embed/${youtubeId(v.youtube)}`, title: titel, allow: 'fullscreen; encrypted-media; picture-in-picture', referrerPolicy: 'strict-origin-when-cross-origin' })
-      : v.film ? el('video', { src: kalla(v), controls: true, autoplay: true, playsInline: true })
+      : v.film ? el('video', { src: kalla(v), controls: true, autoplay: true, loop: !!v.loopa, playsInline: true })
       : el('img', { src: kalla(v), alt: titel }));
     $('visare-titel').textContent = titel;
     $('visare-info').textContent = v.info || '';
@@ -117,6 +132,7 @@
     if (hash === 'innehall') return;                   // länken "Hoppa till innehållet"
     const id = Object.hasOwn(allaSidor, hash) ? hash : 'portfolio';
     if (visare.open) visare.close();
+    synliga.disconnect();
     main.replaceChildren(...allaSidor[id]());
     for (const a of $('meny').children) {
       if (a.getAttribute('href') === '#' + id) { a.setAttribute('aria-current', 'page'); document.title = `${a.textContent} – ${data.namn || 'Portfolio'}`; }
