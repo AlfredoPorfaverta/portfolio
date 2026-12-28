@@ -26,9 +26,12 @@ const INNEHALL = {
      Bild:  lägg filen i mappen "bilder" och skriv   bild: "filnamn.jpg"
      Film:  lägg filen i mappen "filmer" och skriv   film: "filnamn.mp4"
      YouTube: skriv                                  youtube: "https://youtu.be/..."
+     omslag är valfritt för film: vilken sekund som visas i galleriet.
      info är valfritt (till exempel år, kurs eller program).
      Verken visas i samma ordning som här.                          */
   verk: [
+    { film: "xboard-qs-breakdown.mp4", omslag: 26, titel: "XBOARD QS Mechanical Keyboard",
+      info: "3D-modell av Pulsars mekaniska tangentbord. Breakdown med referenser, turntable, wireframe, material, dekaler, tiling-texturer, skrivanimation och UV." },
     { bild: "platshallare-1.jpg",    titel: "[Platshållare: bild 1]", info: "[År, kurs, program]" },
     { film: "platshallare-film.mp4", titel: "[Platshållare: film]",   info: "[År, kurs, program]" },
     { bild: "platshallare-2.jpg",    titel: "[Platshållare: bild 2]", info: "[År, kurs, program]" },

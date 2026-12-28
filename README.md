@@ -31,6 +31,8 @@ Du ändrar innehållet i **en enda fil: `innehall.js`**. Allt inom `[hakparentes
 { film: "min-film.mp4", titel: "Titel", info: "2026, Blender" },
 ```
 
+Vill du välja vilken bild ur filmen som syns i galleriet, lägg till till exempel `omslag: 12` (sekunder in i filmen).
+
 GitHub tar inte emot filer över 100 MB, eller 25 MB om du laddar upp via webbläsaren. Lägg större filmer på YouTube och skriv så här i stället:
 
 ```js

@@ -32,7 +32,7 @@
       const film = el('video', { muted: true, playsInline: true, preload: 'metadata' });
       film.onloadedmetadata = () => form(film.videoWidth, film.videoHeight);
       film.onerror = saknas(kalla(v));
-      film.src = kalla(v) + '#t=0.1';            // visar en ruta ur filmen som omslag
+      film.src = kalla(v) + '#t=' + (v.omslag ?? 0.1);   // visar en ruta ur filmen som omslag
       box.append(film);
     } else {
       const bild = el('img', { alt: '' });
