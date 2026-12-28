@@ -1,6 +1,5 @@
 /* ================================================================
    HÄR ÄNDRAR DU INNEHÅLLET PÅ SIDAN
-   Allt inom [hakparenteser] är platshållare som du ska byta ut.
 
    Tänk på:
    - Text ska stå inom "citattecken".
@@ -13,7 +12,7 @@ const INNEHALL = {
 
   namn: "Alfons Alström",
   roll: "3D Game Artist",
-  presentation: "[Skriv en eller två meningar om dig och vad du gör.]",
+  presentation: "",   // en eller två meningar om dig och vad du gör
 
   /* Den stora bilden högst upp på startsidan. Två bilder av samma modell från exakt
      samma vinkel, i mappen "bilder". Besökaren drar i reglaget för att jämföra dem.
@@ -25,7 +24,7 @@ const INNEHALL = {
   // "mailto:namn@exempel.se" eller "https://www.artstation.com/dittnamn"
   // Lämna adress tom ("") så visas texten utan länk.
   kontakt: [
-    { text: "[Din kontaktlänk]", adress: "" },
+    // { text: "E-post", adress: "mailto:namn@exempel.se" },
   ],
 
 
@@ -46,10 +45,7 @@ const INNEHALL = {
       info: "Turntable av en termosflaska i borstat stål med blankt lock, gummiring och flätad rem. Renderad i Blender med Eevee, med ray tracing, mjukt studioljus och mörk bakgrund." },
     { modell: "borrmaskin.glb", omslag: "borrmaskin.jpg", vinkel: "-40deg 72deg auto", titel: "Borrmaskin – interaktiv 3D-modell",
       info: "CAD-modell av en borrmaskin. Dra för att rotera, scrolla eller nyp för att zooma." },
-    { bild: "platshallare-1.jpg",    titel: "[Platshållare: bild 1]", info: "[År, kurs, program]" },
-    { film: "platshallare-film.mp4", titel: "[Platshållare: film]",   info: "[År, kurs, program]" },
-    { bild: "platshallare-2.jpg",    titel: "[Platshållare: bild 2]", info: "[År, kurs, program]" },
-    { bild: "platshallare-3.jpg",    titel: "[Platshållare: bild 3]", info: "[År, kurs, program]" },
+    // { bild: "mitt-verk.jpg", titel: "Titel", info: "År, kurs, program" },
   ],
 
 
@@ -58,15 +54,14 @@ const INNEHALL = {
      mapp: "exempel-kub" betyder filen tester/exempel-kub/index.html */
   tester: [
     { mapp: "stapla", titel: "Stapla", info: "Ett litet spel: släpp blocken rakt över varandra och bygg så högt du kan. Klicka, tryck på skärmen eller använd mellanslag." },
-    { mapp: "exempel-kub", titel: "Exempeltest: roterande kub", info: "Dra i kuben eller använd reglagen. Byt ut mot ditt eget test." },
+    { mapp: "exempel-kub", titel: "Roterande kub", info: "Dra i kuben eller använd reglagen." },
   ],
 
 
   /* ---------- SKILLS ---------- */
   skills: [
-    { grupp: "[Program]",         lista: ["[Program 1]", "[Program 2]", "[Program 3]"] },
-    { grupp: "[Arbetsområden]",   lista: ["[Färdighet 1]", "[Färdighet 2]", "[Färdighet 3]"] },
-    { grupp: "[Övrigt]",          lista: ["[Färdighet 4]", "[Färdighet 5]"] },
+    // { grupp: "Program", lista: ["Program 1", "Program 2"] },
+    // { grupp: "Arbetsområden", lista: ["Färdighet 1", "Färdighet 2"] },
   ],
 
 
@@ -82,7 +77,7 @@ const INNEHALL = {
     //   html: `
     //     <h1>Om mig</h1>
     //     <p>Skriv din text här.</p>
-    //     <img src="bilder/platshallare-1.jpg" alt="Beskriv bilden">
+    //     <img src="bilder/borrmaskin.jpg" alt="Beskriv bilden">
     //   `,
     // },
   ],

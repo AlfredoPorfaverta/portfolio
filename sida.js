@@ -172,7 +172,8 @@
   /* ---------- Skills ---------- */
   const skills = () => [
     el('div', { className: 'intro' }, el('h1', { textContent: 'Skills' })),
-    el('dl', { className: 'skills' }, ...(data.skills ?? []).map(g => el('div', {},
+    !data.skills?.length ? el('p', { className: 'tomt', textContent: 'Färdigheter läggs till snart.' }) :
+    el('dl', { className: 'skills' }, ...data.skills.map(g => el('div', {},
       el('dt', { textContent: g.grupp }), el('dd', {}, el('ul', {}, ...(g.lista ?? []).map(s => el('li', { textContent: s })))))))];
 
   /* ---------- Meny och sidbyte ---------- */
@@ -202,6 +203,7 @@
   } else {
     $('namn').textContent = data.namn || 'Portfolio';
     $('sidfot').append(...(data.kontakt ?? []).map(k => k.adress ? el('a', { href: k.adress, textContent: k.text }) : el('span', { textContent: k.text })));
+    $('sidfot').hidden = !$('sidfot').children.length;
     addEventListener('hashchange', byt);
     byt(true);
   }

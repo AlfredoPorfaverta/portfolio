@@ -50,7 +50,7 @@ nav a:focus-visible{outline:0;background:var(--ink);color:#17181a}
 
 /* Galleri: korten fyller raderna utan att någon bild beskärs */
 .galleri{display:flex;flex-wrap:wrap;gap:16px;margin:0;padding:0;list-style:none}
-.galleri li{flex:var(--ar,1.78) 1 calc(var(--ar,1.78)*var(--h,300px));max-width:calc(var(--ar,1.78)*var(--h,300px)*1.7)}
+.galleri li{flex:var(--ar,1.78) 1 calc(var(--ar,1.78)*var(--h,230px));max-width:calc(var(--ar,1.78)*var(--h,230px)*3)}
 .galleri button{display:flex;flex-direction:column;width:100%;height:100%;padding:0 0 18px;border:0;background:var(--yta);color:inherit;font:inherit;text-align:left;cursor:pointer;clip-path:var(--snitt)}
 .galleri button:hover,.galleri button:focus-visible{background:var(--yta2);outline:0}
 .ruta{position:relative;display:block;width:100%;aspect-ratio:var(--ar,1.78);background:#101113;overflow:hidden;margin-bottom:14px}
@@ -103,6 +103,7 @@ dialog[open]{display:flex;flex-direction:column}
 .skills ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
 .skills li{display:flex;align-items:flex-end;min-height:104px;padding:14px 18px;background:var(--yta);font:600 23px/1.1 var(--rubrik);clip-path:var(--snitt);overflow-wrap:anywhere}
 
+.tomt{color:var(--dov);font-size:18px}
 .egen{display:grid;gap:18px;justify-items:start;padding-top:clamp(28px,5vw,64px)}
 .fel{margin:32px 0;padding:18px 20px;background:var(--yta);border:1px solid var(--vald);max-width:70ch;overflow-wrap:anywhere}
 footer{display:flex;flex-wrap:wrap;gap:6px 28px;padding:24px var(--kant);border-top:1px solid var(--linje);color:var(--dov);font-size:15px}

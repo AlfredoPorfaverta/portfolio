@@ -2,7 +2,7 @@
 
 Webbplats: https://alfredoporfaverta.github.io/portfolio/
 
-Du ändrar innehållet i **en enda fil: `innehall.js`**. Allt inom `[hakparenteser]` är platshållare som ska bytas ut.
+Du ändrar innehållet i **en enda fil: `innehall.js`**. Rader som börjar med `//` är exempel som inte syns på sidan. Ta bort `//` för att använda dem.
 
 | Mapp eller fil | Innehåll |
 |---|---|
